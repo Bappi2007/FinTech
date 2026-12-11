@@ -58,9 +58,9 @@ import com.amitjha.kosh.ui.common.KoshScreen
 import com.amitjha.kosh.ui.common.LocalContainer
 import com.amitjha.kosh.ui.common.LocalHideAmounts
 import com.amitjha.kosh.ui.common.Pill
-import com.amitjha.kosh.ui.common.hasSmsPermission
 import com.amitjha.kosh.ui.common.rememberSmsPermissionRequest
 import com.amitjha.kosh.ui.nav.popBackSafely
+import com.amitjha.kosh.ui.settings.hasSmsPermission
 import com.amitjha.kosh.util.Time
 import kotlinx.coroutines.launch
 import java.time.LocalDate
