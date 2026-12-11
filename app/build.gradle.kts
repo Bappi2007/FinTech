@@ -17,9 +17,16 @@ android {
         versionCode = providers.gradleProperty("KOSH_VERSION_CODE").orNull?.toIntOrNull() ?: 34
         versionName = "2.6.1"
         vectorDrawables { useSupportLibrary = true }
+        buildConfigField("boolean", "NETWORK_ENABLED", "true")
     }
 
     signingConfigs {
+        create("debugConfig") {
+            storeFile = file("${rootDir}/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val ks = rootProject.file("keystore/kosh-release.jks")
             if (ks.exists()) {
@@ -31,22 +38,10 @@ android {
         }
     }
 
-    // Two editions from one codebase: "standard" (may fetch public NPS prices) and "offline", which has no
-    // INTERNET permission at all, so Android itself guarantees nothing can leave the phone.
-    flavorDimensions += "edition"
-    productFlavors {
-        create("standard") {
-            dimension = "edition"
-            buildConfigField("boolean", "NETWORK_ENABLED", "true")
-        }
-        create("offline") {
-            dimension = "edition"
-            applicationId = "com.amitjha.kosh.offline"
-            buildConfigField("boolean", "NETWORK_ENABLED", "false")
-        }
-    }
-
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debugConfig")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -55,7 +50,6 @@ android {
             // is reproducible, publishes the APK from the GitHub release with its Kosh signature.
             if (rootProject.file("keystore/kosh-release.jks").exists()) signingConfig = signingConfigs.getByName("release")
         }
-        // Debug builds use the standard debug key, so a debuggable APK can never install over the real app.
     }
 
     compileOptions {
