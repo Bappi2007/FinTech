@@ -44,7 +44,7 @@ object DigestText {
         }
         parts += "${f.toReview} to review"
         val text = parts.joinToString(" · ")
-        return if (smsProblem == null) text else "$text\n$smsProblem. Open Kosh › Settings › Bank SMS › SMS check-up."
+        return if (smsProblem == null) text else "$text\n$smsProblem. Open Artha › Settings › Bank SMS › SMS check-up."
     }
 
     /**
@@ -143,7 +143,7 @@ class DigestWorker(appContext: Context, params: WorkerParameters) : CoroutineWor
             val open = QuickLaunch.pending(context, null, NOTIF_ID)
             val publicVersion = NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("Kosh")
+                .setContentTitle("Artha")
                 .setContentText("Your daily summary is ready")
                 .setColor(0xFF4C3BE0.toInt())
                 .build()

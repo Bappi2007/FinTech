@@ -128,7 +128,7 @@ fun AccountInterestCard(i: AccountInterest, hidden: Boolean, onEditRate: () -> U
         if (i.needsConfirmation) {
             Spacer(Modifier.height(6.dp))
             Text(
-                "Kosh couldn't verify ${i.account.bank.shortName}'s current rate. Check your bank app and confirm it.",
+                "Artha couldn't verify ${i.account.bank.shortName}'s current rate. Check your bank app and confirm it.",
                 style = MaterialTheme.typography.bodySmall,
                 color = KoshTheme.colors.warning,
             )

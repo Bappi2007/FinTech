@@ -177,7 +177,7 @@ fun AccountsScreen(nav: NavController) {
                     Column(Modifier.padding(top = 20.dp, bottom = 4.dp)) {
                         Text("Ignored · not counted", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                         Text(
-                            "Kosh still reads their SMS but leaves them out of spending, balances and net worth.",
+                            "Artha still reads their SMS but leaves them out of spending, balances and net worth.",
                             style = MaterialTheme.typography.bodySmall,
                             color = KoshTheme.colors.subtleText,
                         )
@@ -331,7 +331,7 @@ fun AccountDetailScreen(nav: NavController, id: Long) {
                     KoshCard(Modifier.padding(bottom = 12.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
                         Text("Found in your SMS · not counted yet", fontWeight = FontWeight.SemiBold)
                         Text(
-                            "Kosh spotted ${a.bank.shortName} ••${a.account.last4 ?: "?"} in your messages. Tell Kosh whether it's one of " +
+                            "Artha spotted ${a.bank.shortName} ••${a.account.last4 ?: "?"} in your messages. Tell Artha whether it's one of " +
                                 "your accounts, a new one (with today's balance), or not yours. Until then it isn't in net worth.",
                             style = MaterialTheme.typography.bodySmall,
                             color = KoshTheme.colors.subtleText,

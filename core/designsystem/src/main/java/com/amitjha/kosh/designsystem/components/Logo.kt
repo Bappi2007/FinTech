@@ -41,7 +41,7 @@ fun KoshLogo(
     Canvas(
         modifier = modifier
             .size(size)
-            .semantics { contentDescription = "Kosh logo" },
+            .semantics { contentDescription = "Artha logo" },
     ) {
         val u = this.size.minDimension / 108f
         when (shape) {

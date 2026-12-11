@@ -205,9 +205,9 @@ class FamilyViewModel(private val c: AppContainer) : ViewModel() {
             when {
                 t != null -> "Added " + com.amitjha.kosh.model.Money.format(t.amount) + (if (t.type == com.amitjha.kosh.model.TxnType.INCOME) " received" else " spent") +
                     (t.merchant?.let { " · $it" } ?: "")
-                r != null && r.duplicates > 0 -> "Already in Kosh"
+                r != null && r.duplicates > 0 -> "Already in Artha"
                 r != null && r.bills > 0 -> "Card bill added"
-                else -> "Kosh couldn't find a bank transaction in that text"
+                else -> "Artha couldn't find a bank transaction in that text"
             },
         )
     }
@@ -268,10 +268,10 @@ fun FamilyScreen(nav: NavController) {
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 40.dp)) {
             item(key = "intro") {
                 KoshCard(Modifier.padding(bottom = 12.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)) {
-                    Text("Their bank SMS, without installing Kosh", fontWeight = FontWeight.SemiBold)
+                    Text("Their bank SMS, without installing Artha", fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "They scan a QR code once with their camera, then forward their bank SMS to your phone. Kosh adds each " +
+                        "They scan a QR code once with their camera, then forward their bank SMS to your phone. Artha adds each " +
                             "one to their accounts here. It's all normal SMS: nothing goes over the internet.",
                         style = MaterialTheme.typography.bodySmall,
                         color = KoshTheme.colors.subtleText,
@@ -413,7 +413,7 @@ fun FamilyScreen(nav: NavController) {
     removing?.let { row ->
         ConfirmDialog(
             "Remove ${row.member.name}?",
-            "Their ${row.accounts.size} account(s) and every transaction on them are deleted from Kosh. If they keep " +
+            "Their ${row.accounts.size} account(s) and every transaction on them are deleted from Artha. If they keep " +
                 "forwarding, their messages will show up as accounts for you to review.",
             "Remove",
             onConfirm = { vm.remove(row.member.id); removing = null },
@@ -570,7 +570,7 @@ private fun LinkSheet(member: FamilyMemberEntity, myPhone: String, onSteps: () -
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "It opens their Messages app with \"${FamilyForward.linkText(member.linkCode)}\" addressed to you. When it " +
-                        "arrives, Kosh links their number. Keep this screen open to see it happen.",
+                        "arrives, Artha links their number. Keep this screen open to see it happen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = KoshTheme.colors.subtleText,
                 )
@@ -634,12 +634,12 @@ private fun LinkHelp(
                 Text(tr("No SMS from them yet"), fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(4.dp))
                 if (!check.smsAccess) {
-                    Text(tr("Kosh can't read SMS: allow SMS access in Settings › Bank SMS."), style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.alert)
+                    Text(tr("Artha can't read SMS: allow SMS access in Settings › Bank SMS."), style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.alert)
                 } else {
                     // Reading works (here is the newest SMS's time), so their message didn't arrive as an SMS.
                     check.newestAt?.let {
                         Text(
-                            "Kosh can read your SMS (${check.smsRead} in the last 2 months, newest " +
+                            "Artha can read your SMS (${check.smsRead} in the last 2 months, newest " +
                                 com.amitjha.kosh.ui.common.Fmt.date(Time.toDate(it)) + " " +
                                 java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH)
                                     .format(java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault())) +
@@ -670,7 +670,7 @@ const val NOT_SMS_HELP =
         "conversation (and iPhones send RCS too), but Android only lets other apps read SMS. To fix it, the sender " +
         "turns off RCS for messages to you: in Google Messages, Settings › RCS chats › off; on an iPhone, Settings › " +
         "Apps › Messages › RCS Messaging › off. Or turn off RCS chats on your phone, and everyone's messages to you " +
-        "come as SMS. Meanwhile, type their number below to link them, and paste or share (Share › Kosh) any " +
+        "come as SMS. Meanwhile, type their number below to link them, and paste or share (Share › Artha) any " +
         "forward that comes as a chat."
 
 /** A forwarded bank SMS typed, pasted or shared in, and whose it is. */
@@ -754,7 +754,7 @@ private fun ForwardLine(status: FamilyForward.Status?, name: String) {
 }
 
 fun forwardingSteps(me: String): String =
-    "To share your bank SMS with $me's Kosh app:\n\n" +
+    "To share your bank SMS with $me's Artha app:\n\n" +
         "Android: open the bank SMS, press and hold it, tap Forward and choose $me. You can select several messages and " +
         "forward them together.\n\n" +
         "iPhone (automatic): open Shortcuts › Automation › New Automation › Message. Set \"Message Contains\" to Rs " +

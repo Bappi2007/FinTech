@@ -172,7 +172,7 @@ fun InsightsContent(
     if (list != null && list.isEmpty()) {
         EmptyState(
             "No insights right now",
-            "As you add transactions, budgets and goals, Kosh spots overspending, subscriptions, idle cash and more.",
+            "As you add transactions, budgets and goals, Artha spots overspending, subscriptions, idle cash and more.",
             Modifier.padding(top = 60.dp),
             icon = Icons.Outlined.AutoAwesome,
         )

@@ -284,7 +284,7 @@ fun WealthContent(
                 item(key = "empty") {
                     EmptyState(
                         "Track FD, EPF and NPS",
-                        "Enter the details once. Kosh grows FDs with interest, adds EPF contributions monthly and updates NPS from live NAVs.",
+                        "Enter the details once. Artha grows FDs with interest, adds EPF contributions monthly and updates NPS from live NAVs.",
                         Modifier.padding(top = 16.dp),
                         icon = Icons.Outlined.Savings,
                     )

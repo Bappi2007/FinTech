@@ -105,7 +105,7 @@ fun PendingAccountsBanner(count: Int, onClick: () -> Unit, modifier: Modifier = 
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    if (count == 1) "Kosh found an account in your SMS" else "Kosh found $count accounts in your SMS",
+                    if (count == 1) "Artha found an account in your SMS" else "Artha found $count accounts in your SMS",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -185,7 +185,7 @@ fun PendingAccountsScreen(nav: NavController) {
         if (state.loaded && state.pending.isEmpty()) {
             EmptyState(
                 "All sorted",
-                "Every account Kosh found in your messages is confirmed, merged or ignored.",
+                "Every account Artha found in your messages is confirmed, merged or ignored.",
                 Modifier.padding(padding).padding(top = 60.dp),
             )
             return@KoshScreen
@@ -197,8 +197,8 @@ fun PendingAccountsScreen(nav: NavController) {
         ) {
             item(key = "intro") {
                 Text(
-                    "These accounts appear in your bank messages but aren't set up in Kosh. Their imported history has no " +
-                        "known starting balance, so they don't count towards net worth until you tell Kosh what they are.",
+                    "These accounts appear in your bank messages but aren't set up in Artha. Their imported history has no " +
+                        "known starting balance, so they don't count towards net worth until you tell Artha what they are.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = KoshTheme.colors.subtleText,
                 )

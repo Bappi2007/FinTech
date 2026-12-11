@@ -86,7 +86,7 @@ fun AutoBackupScreen(nav: NavController) {
         scope.launch {
             val ok = runCatching { AutoBackup.rememberFolder(context, uri) }.isSuccess
             if (ok) c.featurePrefs.setAutoBackup(a.enabled || hasPassword, uri.toString(), a.everyDays, a.keep)
-            else snackbar.showSnackbar("Kosh can't keep access to that folder. Pick another one.")
+            else snackbar.showSnackbar("Artha can't keep access to that folder. Pick another one.")
         }
     }
 
@@ -95,7 +95,7 @@ fun AutoBackupScreen(nav: NavController) {
         LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 48.dp)) {
             item {
                 Text(
-                    "Kosh writes an encrypted backup to the folder you choose, and keeps the newest few. Pick a folder that " +
+                    "Artha writes an encrypted backup to the folder you choose, and keeps the newest few. Pick a folder that " +
                         "a cloud app syncs (Drive, OneDrive) to keep a copy off the phone. Restore any of them from More → Restore.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = KoshTheme.colors.subtleText,
@@ -251,7 +251,7 @@ fun StatementImportScreen(nav: NavController) {
         ) {
             item {
                 Text(
-                    "Download your statement as CSV (or Excel saved as CSV) from net banking, then pick it here. Kosh reads " +
+                    "Download your statement as CSV (or Excel saved as CSV) from net banking, then pick it here. Artha reads " +
                         "it on the phone, skips rows it already has from SMS, and adds the rest for you to review.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = KoshTheme.colors.subtleText,
@@ -276,7 +276,7 @@ fun StatementImportScreen(nav: NavController) {
                 if (p.parsed.rows.isEmpty()) {
                     item {
                         Text(
-                            "No transactions found. Kosh looks for a header row with Date, Narration/Description and Debit/Credit " +
+                            "No transactions found. Artha looks for a header row with Date, Narration/Description and Debit/Credit " +
                                 "(or Amount) columns.",
                             color = KoshTheme.colors.alert,
                         )
@@ -284,7 +284,7 @@ fun StatementImportScreen(nav: NavController) {
                 } else {
                     item {
                         KoshCard {
-                            Text("${p.fresh.size} new · ${p.duplicates} already in Kosh", style = MaterialTheme.typography.titleMedium)
+                            Text("${p.fresh.size} new · ${p.duplicates} already in Artha", style = MaterialTheme.typography.titleMedium)
                             if (p.parsed.skippedLines > 0) {
                                 Text("${p.parsed.skippedLines} lines skipped (totals, balances or unreadable rows)", style = MaterialTheme.typography.bodySmall,
                                     color = KoshTheme.colors.subtleText)

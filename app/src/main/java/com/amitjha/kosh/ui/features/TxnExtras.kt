@@ -352,7 +352,7 @@ fun WarrantiesScreen(nav: androidx.navigation.NavController) {
                 item {
                     com.amitjha.kosh.designsystem.components.EmptyState(
                         "No warranties",
-                        "Add a receipt with a warranty date to a purchase and Kosh reminds you a month before it ends.",
+                        "Add a receipt with a warranty date to a purchase and Artha reminds you a month before it ends.",
                         icon = Icons.Outlined.AttachFile,
                     )
                 }

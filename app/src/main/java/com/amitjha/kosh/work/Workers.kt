@@ -63,7 +63,7 @@ class DailyRefreshWorker(appContext: Context, params: WorkerParameters) : Corout
                 for (alert in alerts) {
                     if (posted >= MAX_INSIGHT_NOTIFICATIONS) break
                     if (alert.id !in c.settings.claimNewInsightNotifications(listOf(alert.id))) continue
-                    val text = if (settings.hideAmounts) "Open Kosh to see the details." else alert.message
+                    val text = if (settings.hideAmounts) "Open Artha to see the details." else alert.message
                     c.notifications.insight(alert.id.hashCode() and 0xFFFF, alert.title, text)
                     posted++
                 }
@@ -88,7 +88,7 @@ class DailyRefreshWorker(appContext: Context, params: WorkerParameters) : Corout
                 }
                 val fresh = c.featurePrefs.claimWarrantyNotifications(changed.map { "p-${it.key}-${it.lastDate}" })
                 changed.filter { "p-${it.key}-${it.lastDate}" in fresh }.take(MAX_INSIGHT_NOTIFICATIONS).forEach { s ->
-                    val text = if (settings.hideAmounts) "Open Kosh to see the details."
+                    val text = if (settings.hideAmounts) "Open Artha to see the details."
                     else "${Money.format(s.previousAmount ?: 0, showPaise = false)} → ${Money.format(s.lastAmount, showPaise = false)}. Still worth it?"
                     c.notifications.reminder(s.key.hashCode() and 0xFFFF, "${s.merchant} costs ${Math.round(s.priceChangePct ?: 0.0)}% more", text)
                 }

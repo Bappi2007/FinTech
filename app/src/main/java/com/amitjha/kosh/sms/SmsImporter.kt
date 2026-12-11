@@ -698,7 +698,7 @@ class SmsImporter(
         }
         val verb = if (p.type == TxnType.INCOME) "received" else "spent"
         val title = "${com.amitjha.kosh.model.Money.format(p.amount)} $verb${p.merchant?.let { " · $it" } ?: ""}"
-        val base = CheckupItem(p.timestampMillis, CheckupItem.Verdict.MISSING, title, reason = "not in Kosh yet", masked = masked)
+        val base = CheckupItem(p.timestampMillis, CheckupItem.Verdict.MISSING, title, reason = "not in Artha yet", masked = masked)
         val dao = db.transactions()
         // The live receiver may have dated a message without a reference a minute or two apart.
         val row = (listOf(p.fingerprint) + legacyFingerprints(msg) + SmsParser.nearbyFingerprints(p, msg))
@@ -706,7 +706,7 @@ class SmsImporter(
         if (row == null) {
             return when {
                 (listOf(p.fingerprint) + SmsParser.nearbyFingerprints(p, msg)).any { dao.countReference(MANUAL_COVER_PREFIX + it) > 0 } ->
-                    base.copy(verdict = CheckupItem.Verdict.NOT_COUNTED, reason = "matched to a payment already in Kosh")
+                    base.copy(verdict = CheckupItem.Verdict.NOT_COUNTED, reason = "matched to a payment already in Artha")
                 db.tombstones().contains(p.fingerprint) -> base.copy(verdict = CheckupItem.Verdict.NOT_COUNTED, reason = "you deleted it")
                 else -> base
             }

@@ -290,7 +290,7 @@ private fun BalanceEffectNote(
         )
         com.amitjha.kosh.domain.BalanceEffect.PendingAccount -> Triple(
             "Recorded in an account found in SMS",
-            "Kosh filed this under “$accountName”, which isn't confirmed yet, so no balance you see has changed. " +
+            "Artha filed this under “$accountName”, which isn't confirmed yet, so no balance you see has changed. " +
                 "If it's one of your accounts (a debit card's number, for example), merge it: this and later messages " +
                 "with these digits will then update that account.",
             "Sort it out" to onSortOut,
@@ -298,7 +298,7 @@ private fun BalanceEffectNote(
         is com.amitjha.kosh.domain.BalanceEffect.BeforeEnteredBalance -> Triple(
             "Before the balance you set",
             "This is dated before you set the $accountName balance on ${Fmt.date(Time.toDate(effect.at))}, " +
-                "${Fmt.time(effect.at)}, so Kosh counts it as already included. If the balance looks off, set it again " +
+                "${Fmt.time(effect.at)}, so Artha counts it as already included. If the balance looks off, set it again " +
                 "from your bank app.",
             "Set balance" to onSetBalance,
         )

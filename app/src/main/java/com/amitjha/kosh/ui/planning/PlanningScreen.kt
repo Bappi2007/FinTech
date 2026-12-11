@@ -248,7 +248,7 @@ private fun BudgetsTab(
     if (state.loaded && state.budgets.isEmpty()) {
         EmptyState(
             "No budgets yet",
-            "Set a monthly limit overall or per category. Kosh tracks your pace and warns you before you overspend.",
+            "Set a monthly limit overall or per category. Artha tracks your pace and warns you before you overspend.",
             Modifier.padding(top = 40.dp),
             icon = Icons.Outlined.PieChart,
             actionLabel = "Create a budget",
@@ -438,7 +438,7 @@ private fun SurplusCard(g: GoalStatus, hidden: Boolean, onSetSaving: (Long?) -> 
             color = if ((usual ?: 0) > 0) MaterialTheme.colorScheme.onSurface else KoshTheme.colors.warning,
         )
         Text(
-            tr(if (open) "The middle of your last 3 pay periods: income earned less what you spent (SIPs count as saved, refunds come off)." else "How Kosh works this out ›"),
+            tr(if (open) "The middle of your last 3 pay periods: income earned less what you spent (SIPs count as saved, refunds come off)." else "How Artha works this out ›"),
             style = MaterialTheme.typography.bodySmall,
             color = KoshTheme.colors.subtleText,
         )
@@ -448,7 +448,7 @@ private fun SurplusCard(g: GoalStatus, hidden: Boolean, onSetSaving: (Long?) -> 
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 if (planned != null) tr("You save") + " ${money(planned)} " + tr("a month") + if (planned > (usual ?: Long.MIN_VALUE)) " · " + tr("goals use this") else ""
-                else tr("Save a fixed amount each month? Tell Kosh."),
+                else tr("Save a fixed amount each month? Tell Artha."),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f),
             )
@@ -483,7 +483,7 @@ private fun SurplusCard(g: GoalStatus, hidden: Boolean, onSetSaving: (Long?) -> 
             Text(
                 tr(
                     if (g.statedSalary != null) "A period counts at least your take-home salary as income (Home › Left to spend)."
-                    else "Salary missing in a period? Set your take-home salary on Home › Left to spend, and Kosh counts at least that.",
+                    else "Salary missing in a period? Set your take-home salary on Home › Left to spend, and Artha counts at least that.",
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = KoshTheme.colors.subtleText,
@@ -512,7 +512,7 @@ private fun GoalsTab(
     if (state.loaded && state.goals.isEmpty()) {
         EmptyState(
             "No goals yet",
-            "An emergency fund, a trip, a new phone: set a target and a date, and Kosh tells you how much to save each month.",
+            "An emergency fund, a trip, a new phone: set a target and a date, and Artha tells you how much to save each month.",
             Modifier.padding(top = 40.dp),
             icon = Icons.Outlined.Flag,
             actionLabel = "Create a goal",
@@ -676,7 +676,7 @@ private fun ReturnField(value: String, onValue: (String) -> Unit) {
         )
         Text(
             "The yearly return you expect on the money you put aside for this goal, depending on where you keep it. " +
-                "Kosh uses it to work out how much to save each month.",
+                "Artha uses it to work out how much to save each month.",
             style = MaterialTheme.typography.bodySmall,
             color = KoshTheme.colors.subtleText,
         )

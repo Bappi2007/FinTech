@@ -158,7 +158,7 @@ fun RecurringScreen(nav: NavController) {
             if (rules.isEmpty()) {
                 item {
                     Text(
-                        "Schedule rent, SIPs, EMIs or pocket money and Kosh adds them on their dates.",
+                        "Schedule rent, SIPs, EMIs or pocket money and Artha adds them on their dates.",
                         style = MaterialTheme.typography.bodySmall,
                         color = KoshTheme.colors.subtleText,
                     )
@@ -187,7 +187,7 @@ fun RecurringScreen(nav: NavController) {
                 series.isEmpty() -> item {
                     EmptyState(
                         "No repeats yet",
-                        "Subscriptions and EMIs show up here once Kosh has seen them a few times.",
+                        "Subscriptions and EMIs show up here once Artha has seen them a few times.",
                     )
                 }
                 else -> items(series, key = { "s${it.key}" }) { s ->

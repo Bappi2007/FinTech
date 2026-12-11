@@ -123,7 +123,7 @@ fun SmsCheckupScreen(nav: NavController) {
                     StatusLine(status.autoImport, "Import automatically", "Turned off in Settings › Bank SMS")
                     StatusLine(
                         status.batteryUnrestricted, "Battery: not restricted",
-                        "Battery saving can stop Kosh hearing new SMS; the hourly check still catches up",
+                        "Battery saving can stop Artha hearing new SMS; the hourly check still catches up",
                     )
                     if (!status.readSms || !status.receiveSms) {
                         TextButton(onClick = requestSms) { Text("Allow SMS access") }
@@ -229,8 +229,8 @@ private fun verdictLine(item: CheckupItem): Pair<String, Color> = when (item.ver
         item.accountName?.let { append(" · $it") }
         misdated(item)?.let { append(" · dated $it") }
     } to (if (misdated(item) != null) KoshTheme.colors.warning else KoshTheme.colors.good)
-    Verdict.NOT_COUNTED -> "In Kosh, not counted: ${item.reason}${item.accountName?.let { " · $it" } ?: ""}" to KoshTheme.colors.warning
-    Verdict.MISSING -> "Not in Kosh yet" to KoshTheme.colors.alert
+    Verdict.NOT_COUNTED -> "In Artha, not counted: ${item.reason}${item.accountName?.let { " · $it" } ?: ""}" to KoshTheme.colors.warning
+    Verdict.MISSING -> "Not in Artha yet" to KoshTheme.colors.alert
     Verdict.OTHER -> (item.reason ?: "Not a spend").replaceFirstChar { it.uppercase() } to KoshTheme.colors.subtleText
     Verdict.SKIPPED -> "Skipped: ${item.reason}" to KoshTheme.colors.subtleText
 }
@@ -261,7 +261,7 @@ private fun checkupStatus(context: Context, autoImport: Boolean): CheckupStatus 
 /** Plain-text report with numbers masked; counted spends are listed without their message. */
 private fun report(st: CheckupStatus, lastScan: Long, problem: String?, items: List<CheckupItem>, read: Int): String = buildString {
     fun yes(b: Boolean) = if (b) "yes" else "NO"
-    appendLine("Kosh ${com.amitjha.kosh.BuildConfig.VERSION_NAME} · SMS check-up · ${Fmt.fullDate(LocalDate.now())} ${Fmt.time(System.currentTimeMillis())}")
+    appendLine("Artha ${com.amitjha.kosh.BuildConfig.VERSION_NAME} · SMS check-up · ${Fmt.fullDate(LocalDate.now())} ${Fmt.time(System.currentTimeMillis())}")
     appendLine("Read SMS ${yes(st.readSms)} · receive SMS ${yes(st.receiveSms)} · auto-import ${yes(st.autoImport)} · battery unrestricted ${yes(st.batteryUnrestricted)}")
     appendLine("Last inbox check ${Fmt.ago(lastScan)}${problem?.let { " · problem: $it" } ?: ""}")
     appendLine("$read SMS read, ${items.size} from banks")
@@ -279,7 +279,7 @@ private fun report(st: CheckupStatus, lastScan: Long, problem: String?, items: L
 
 private fun shareReport(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-        .putExtra(Intent.EXTRA_SUBJECT, "Kosh SMS check-up")
+        .putExtra(Intent.EXTRA_SUBJECT, "Artha SMS check-up")
     runCatching { context.startActivity(Intent.createChooser(send, "Share SMS check-up")) }
 }
 

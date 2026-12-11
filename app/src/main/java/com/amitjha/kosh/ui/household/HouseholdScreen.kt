@@ -109,7 +109,7 @@ fun HouseholdScreen(nav: NavHostController) {
         scanner.launch(
             ScanOptions()
                 .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                .setPrompt("Scan the Kosh code on the other phone")
+                .setPrompt("Scan the Artha code on the other phone")
                 .setBeepEnabled(false)
                 .setOrientationLocked(false),
         )
@@ -274,7 +274,7 @@ private fun QrBox(code: PairingCode) {
             modifier = Modifier.size(240.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp),
         )
         Spacer(Modifier.height(8.dp))
-        Text("Scan with Kosh on the other phone", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)
+        Text("Scan with Artha on the other phone", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)
         Text("Valid for 5 minutes · don't share a screenshot of it", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)
     }
 }

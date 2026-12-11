@@ -184,7 +184,7 @@ fun UncategorisedScreen(nav: NavController) {
             item(key = "intro") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "Kosh couldn't tell what these were for. Choose a category for a payee and every transaction to them " +
+                        "Artha couldn't tell what these were for. Choose a category for a payee and every transaction to them " +
                             "moves; future messages from them will be categorised automatically.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = KoshTheme.colors.subtleText,
@@ -199,7 +199,7 @@ fun UncategorisedScreen(nav: NavController) {
                                     snackbar.showSnackbar("No matching SMS found to share")
                                 } else {
                                     val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    clip.setPrimaryClip(ClipData.newPlainText("Kosh SMS samples", samples.joinToString("\n\n")))
+                                    clip.setPrimaryClip(ClipData.newPlainText("Artha SMS samples", samples.joinToString("\n\n")))
                                     snackbar.showSnackbar("Copied ${samples.size} masked messages")
                                 }
                             }

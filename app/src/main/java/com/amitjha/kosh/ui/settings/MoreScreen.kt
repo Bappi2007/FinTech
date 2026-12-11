@@ -174,7 +174,7 @@ private val SETTINGS_PAGES = listOf(
     SettingsPage("period", "Budget month", "When your month starts, payday", Icons.Outlined.CalendarMonth),
     SettingsPage("tools", "Export, widgets & PIN", "Spreadsheets, home-screen widget, a second PIN", Icons.Outlined.Build),
     SettingsPage("data", "Your data", "Backups, restore, statements, sample data", Icons.Outlined.Backup),
-    SettingsPage("updates", "Updates", "New versions of Kosh", Icons.Outlined.SystemUpdate),
+    SettingsPage("updates", "Updates", "New versions of Artha", Icons.Outlined.SystemUpdate),
 )
 
 /** What the More tab shows; the rest lives in Settings. */
@@ -228,7 +228,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                         KoshLogo(size = 44.dp)
                         Spacer(Modifier.width(14.dp))
                         Column {
-                            Text("Kosh", style = KoshText.screenTitle)
+                            Text("Artha", style = KoshText.screenTitle)
                             Text("Your money, on your phone", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)
                         }
                     }
@@ -314,7 +314,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                         val canLock = remember { BiometricGate.isAvailable(context) }
                         SwitchRow(
                             "App lock",
-                            if (canLock) "Fingerprint, face or screen lock when opening Kosh" else "Set a screen lock on your phone to use this",
+                            if (canLock) "Fingerprint, face or screen lock when opening Artha" else "Set a screen lock on your phone to use this",
                             s.biometricLockEnabled,
                             { v ->
                                 val activity = context as? FragmentActivity
@@ -335,7 +335,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                         )
                         SwitchRow(
                             "Block screenshots",
-                            "Hide Kosh in the recent-apps preview and block screenshots. On by default with app lock or hidden amounts",
+                            "Hide Artha in the recent-apps preview and block screenshots. On by default with app lock or hidden amounts",
                             s.blockScreenshots,
                             { v -> scope.launch { c.settings.setBlockScreenshots(v) } },
                             Icons.Outlined.VisibilityOff,
@@ -347,7 +347,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                             if (encrypted) {
                                 "AES-256 (SQLCipher), key kept in the phone's secure hardware keystore"
                             } else {
-                                "Kosh will encrypt it on the next launch"
+                                "Artha will encrypt it on the next launch"
                             },
                             Icons.Outlined.Lock,
                             enabled = false,
@@ -439,7 +439,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                                 }
                             }
                         } else {
-                            ActionRow("Load sample data", "Explore Kosh with demo accounts and transactions", Icons.Outlined.Science, enabled = busy == null) {
+                            ActionRow("Load sample data", "Explore Artha with demo accounts and transactions", Icons.Outlined.Science, enabled = busy == null) {
                                 busy = "Loading sample data…"
                                 scope.launch {
                                     val loaded = runCatching { c.demoData.load() }.getOrDefault(false)
@@ -472,7 +472,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
             if ("about" in sections) {
                 item(key = "about") {
                     Column(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Kosh ${context.versionName()}", style = MaterialTheme.typography.labelLarge, color = KoshTheme.colors.subtleText)
+                        Text("Artha ${context.versionName()}", style = MaterialTheme.typography.labelLarge, color = KoshTheme.colors.subtleText)
                         Text(
                             if (com.amitjha.kosh.BuildConfig.NETWORK_ENABLED) "Everything stays on this device."
                             else "Offline edition · no internet access at all",
@@ -595,7 +595,7 @@ private fun PasswordDialog(title: String, message: String, confirm: Boolean, onD
 fun CategoriesScreen(nav: NavController) {
     val c = LocalContainer.current
     val cats by c.categories.observeAll().collectAsStateWithLifecycle(initialValue = emptyList())
-    KoshScreen(title = "Categories", subtitle = "Recategorise a transaction to teach Kosh your merchants", onBack = { nav.popBackSafely() }) { padding ->
+    KoshScreen(title = "Categories", subtitle = "Recategorise a transaction to teach Artha your merchants", onBack = { nav.popBackSafely() }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(20.dp, 0.dp, 20.dp, 40.dp)) {
             listOf(TxnType.EXPENSE to "Spending", TxnType.INCOME to "Income").forEach { (type, title) ->
                 item(key = title) {
@@ -677,8 +677,8 @@ private fun UpdatesSection(onMessage: (String) -> Unit) {
     Section("Updates") {
         SwitchRow(
             "Tell me about new versions",
-            if (updates.fromStore) "Your app store updates Kosh; turn on to hear from GitHub too"
-            else "Once a day Kosh asks GitHub for the latest version number. Nothing about you is sent.",
+            if (updates.fromStore) "Your app store updates Artha; turn on to hear from GitHub too"
+            else "Once a day Artha asks GitHub for the latest version number. Nothing about you is sent.",
             enabled,
             { v ->
                 updates.enabled = v

@@ -561,7 +561,7 @@ fun HomeContent(
             item(key = "empty") {
                 KoshCard(pad.padding(top = KoshTheme.spacing.section)) {
                     EmptyState(
-                        title = "Set up Kosh",
+                        title = "Set up Artha",
                         message = "Add your bank accounts, or scan your SMS inbox to pull in transactions automatically.",
                         icon = Icons.Outlined.AccountBalance,
                         actionLabel = "Add an account",
@@ -1023,19 +1023,19 @@ private fun SalaryPlanSheet(
         ) {
             Text(tr("Your monthly plan"), style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
             Text(
-                "Kosh takes what you want to save off your salary first, then shows what's left to spend until your next payday.",
+                "Artha takes what you want to save off your salary first, then shows what's left to spend until your next payday.",
                 style = MaterialTheme.typography.bodySmall,
                 color = KoshTheme.colors.subtleText,
             )
             com.amitjha.kosh.ui.common.AmountField("Take-home salary", salary, { salary = it }, allowZero = false)
             info.salaryDetected?.let {
-                Text("Kosh saw ${money(it)} credited as salary.", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)
+                Text("Artha saw ${money(it)} credited as salary.", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)
             }
             com.amitjha.kosh.ui.common.ChoiceField("Salary arrives on", (1..28).toList(), payDay, { "Day $it of the month" }, { payDay = it })
             if (payDay > 1) {
                 Text(
                     (info.paydayNote?.takeIf { payDay == info.payDay }?.let { "$it. " } ?: "") +
-                        "On a weekend or holiday, Kosh expects salary the working day before, and follows the day it actually " +
+                        "On a weekend or holiday, Artha expects salary the working day before, and follows the day it actually " +
                         "arrives. Weekends and holidays are in Settings › Budget month.",
                     style = MaterialTheme.typography.bodySmall,
                     color = KoshTheme.colors.subtleText,

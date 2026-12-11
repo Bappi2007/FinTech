@@ -58,7 +58,7 @@ fun PaydaySettings(s: Settings) {
 
     SwitchRow(
         "Paid early on weekends and holidays",
-        "Salary due on a weekend or holiday comes the working day before; once it's in, Kosh uses the day it arrived",
+        "Salary due on a weekend or holiday comes the working day before; once it's in, Artha uses the day it arrived",
         s.paydayToWorkingDay,
         { v -> scope.launch { c.settings.setPaydayToWorkingDay(v) } },
         Icons.Outlined.Event,

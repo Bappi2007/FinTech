@@ -237,7 +237,7 @@ private fun Splash() {
         ) {
             KoshLogo(size = 88.dp, shape = LogoShape.RoundedSquare)
             Spacer(Modifier.height(12.dp))
-            Text("Kosh", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = KoshTheme.colors.ink)
+            Text("Artha", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = KoshTheme.colors.ink)
         }
     }
 }
@@ -256,7 +256,7 @@ private fun LockScreen(onUnlocked: () -> Unit) {
         available = BiometricGate.isAvailable(context)
         if (!available) {
             // Fail closed: with no screen lock on the phone there is nothing to verify the user with.
-            message = "Set a screen lock (PIN, pattern or fingerprint) on your phone to unlock Kosh."
+            message = "Set a screen lock (PIN, pattern or fingerprint) on your phone to unlock Artha."
             return@unlock
         }
         scope.launch {
@@ -280,7 +280,7 @@ private fun LockScreen(onUnlocked: () -> Unit) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             KoshLogo(size = 72.dp, shape = LogoShape.RoundedSquare)
-            Text("Kosh is locked", style = MaterialTheme.typography.titleLarge, color = KoshTheme.colors.ink)
+            Text("Artha is locked", style = MaterialTheme.typography.titleLarge, color = KoshTheme.colors.ink)
             message?.let { Text(it, color = KoshTheme.colors.subtleText, style = MaterialTheme.typography.bodyMedium) }
             Spacer(Modifier.height(8.dp))
             val pinPrefs = toolsPrefs

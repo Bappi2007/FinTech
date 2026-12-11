@@ -33,7 +33,7 @@ object BiometricGate {
 
     suspend fun authenticate(
         activity: FragmentActivity,
-        title: String = "Unlock Kosh",
+        title: String = "Unlock Artha",
         subtitle: String = "Confirm it's you to see your finances",
     ): UnlockResult = suspendCancellableCoroutine { cont ->
         val prompt = BiometricPrompt(

@@ -54,7 +54,7 @@ class Notifications(private val context: Context) {
     /** A family member's phone sent its link message. */
     fun familyLinked(name: String) = post(
         CH_INSIGHTS, NOTIF_FAMILY_BASE + (name.hashCode() and 0xFFFF), "$name's phone is linked",
-        "Bank SMS $name forwards to you are now added to $name's accounts in Kosh.", ROUTE_FAMILY,
+        "Bank SMS $name forwards to you are now added to $name's accounts in Artha.", ROUTE_FAMILY,
     )
 
     private fun post(channel: String, id: Int, title: String, text: String, route: String) {
@@ -69,7 +69,7 @@ class Notifications(private val context: Context) {
         // On the lock screen only a generic line shows; amounts and merchants stay hidden until unlocked.
         val publicVersion = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Kosh")
+            .setContentTitle("Artha")
             .setContentText(PUBLIC_TEXT[channel] ?: "New activity")
             .setColor(0xFF4C3BE0.toInt())
             .build()

@@ -268,7 +268,7 @@ private fun EntryContent() {
         Spacer(Modifier.width(12.dp))
         KoshLogo(size = 56.dp, shape = LogoShape.Circle)
         Spacer(Modifier.width(12.dp))
-        Text("Kosh", style = MaterialTheme.typography.headlineLarge)
+        Text("Artha", style = MaterialTheme.typography.headlineLarge)
     }
     AmountInputDisplay(text, expr.valuePaise(), showResult = expr.hasOperator)
     NumberKeypad(onKey = { text = expr.press(it) })

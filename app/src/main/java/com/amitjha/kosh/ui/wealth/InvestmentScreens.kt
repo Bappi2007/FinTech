@@ -228,7 +228,7 @@ private fun FdForm(item: InvestmentItem?, accounts: List<com.amitjha.kosh.repo.A
             )
             if (bankAmount != null) {
                 Text(
-                    "Use Kosh's estimate instead",
+                    "Use Artha's estimate instead",
                     modifier = Modifier.clickable { bankAmount = null }.padding(vertical = 2.dp),
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelLarge,
@@ -322,7 +322,7 @@ private fun EpfForm(item: InvestmentItem?, onSave: (String, InvestmentSpec.Epf) 
             Column(Modifier.weight(1f)) {
                 Text("Balance includes this year's interest", style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    "Usually off: the passbook shows this year's interest only after it's credited (after 31 March), so Kosh adds it from 1 April.",
+                    "Usually off: the passbook shows this year's interest only after it's credited (after 31 March), so Artha adds it from 1 April.",
                     style = MaterialTheme.typography.bodySmall,
                     color = KoshTheme.colors.subtleText,
                 )
@@ -395,7 +395,7 @@ private fun NpsSimpleForm(item: InvestmentItem?, onSave: (String, com.amitjha.ko
             }
         }
         Text(
-            "Kosh adds your monthly contribution each month and grows the total at this return, so the value stays up to date on its own.",
+            "Artha adds your monthly contribution each month and grows the total at this return, so the value stays up to date on its own.",
             style = MaterialTheme.typography.bodySmall,
             color = KoshTheme.colors.subtleText,
         )
@@ -741,7 +741,7 @@ private fun PayoutCredits(state: InvestmentDetailState, hidden: Boolean, onUseAm
         }
         if (state.payoutAccount == null) {
             Text(
-                "Choose the account it's credited to (Edit) and Kosh will tick off each credit from your bank SMS.",
+                "Choose the account it's credited to (Edit) and Artha will tick off each credit from your bank SMS.",
                 style = MaterialTheme.typography.bodySmall,
                 color = KoshTheme.colors.subtleText,
             )

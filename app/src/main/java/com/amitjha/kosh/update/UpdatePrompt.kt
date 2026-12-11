@@ -60,7 +60,7 @@ fun UpdatePrompt() {
 fun UpdateDialog(r: Release, onUpdate: () -> Unit, onLater: () -> Unit, onSkip: (() -> Unit)?) {
     AlertDialog(
         onDismissRequest = onLater,
-        title = { Text("Kosh ${r.version} is available") },
+        title = { Text("Artha ${r.version} is available") },
         text = {
             Column {
                 Text("You have ${BuildConfig.VERSION_NAME}.", style = MaterialTheme.typography.bodySmall, color = KoshTheme.colors.subtleText)

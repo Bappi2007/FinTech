@@ -211,7 +211,7 @@ private fun Welcome(onNext: () -> Unit) {
         Spacer(Modifier.weight(0.6f))
         KoshLogo(size = 108.dp)
         Spacer(Modifier.height(24.dp))
-        Text("Welcome to Kosh", style = KoshText.screenTitle, textAlign = TextAlign.Center)
+        Text("Welcome to Artha", style = KoshText.screenTitle, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text("Your expenses, income, cards and investments in one private place.",
             style = MaterialTheme.typography.bodyLarge, color = KoshTheme.colors.subtleText, textAlign = TextAlign.Center)
@@ -261,8 +261,8 @@ private fun AccountsStep(card: Boolean, onNext: () -> Unit) {
         subtitle = when {
             added.any { it.isPending } && card -> "Found in your card SMS. Add any card that's missing, with its limit and dates."
             added.any { it.isPending } -> "Found in your bank SMS. Add any account that's missing; you can confirm these later in Accounts."
-            card -> "Add each card with its limit and dates, so Kosh can track dues and remind you before bills are due."
-            else -> "Add the accounts you use with today's balance. The last 4 digits let Kosh match bank SMS to each account."
+            card -> "Add each card with its limit and dates, so Artha can track dues and remind you before bills are due."
+            else -> "Add the accounts you use with today's balance. The last 4 digits let Artha match bank SMS to each account."
         },
         primary = if (added.isEmpty()) "Continue" else "Continue with ${added.size}",
         onPrimary = onNext,
@@ -347,7 +347,7 @@ private fun InvestmentsStep(onNext: () -> Unit) {
 
     StepPage(
         title = "Investments",
-        subtitle = "Enter an FD or your EPF once and Kosh keeps the value current. Add NPS from the Wealth tab (it looks up live NAVs).",
+        subtitle = "Enter an FD or your EPF once and Artha keeps the value current. Add NPS from the Wealth tab (it looks up live NAVs).",
         primary = "Continue",
         onPrimary = onNext,
         icon = Icons.AutoMirrored.Outlined.TrendingUp,
@@ -439,7 +439,7 @@ private fun PermissionsStep(onNext: () -> Unit) {
 
     StepPage(
         title = "Track automatically",
-        subtitle = "Allow Kosh to read bank SMS so transactions, balances and card bills appear by themselves.",
+        subtitle = "Allow Artha to read bank SMS so transactions, balances and card bills appear by themselves.",
         primary = "Continue",
         onPrimary = onNext,
         icon = Icons.Outlined.Sms,
@@ -507,7 +507,7 @@ private fun ImportStep(onNext: () -> Unit) {
     }
     StepPage(
         title = if (running) phase else "Your history",
-        subtitle = if (context.hasSmsPermission()) "Kosh looks back 180 days and skips anything it has already seen."
+        subtitle = if (context.hasSmsPermission()) "Artha looks back 180 days and skips anything it has already seen."
         else "SMS access wasn't allowed. You can scan later from More › Settings › Bank SMS.",
         primary = "Continue",
         onPrimary = onNext,
@@ -558,7 +558,7 @@ private fun DoneStep(onFinish: () -> Unit) {
             }
         }
         Spacer(Modifier.weight(1f))
-        PrimaryButton("Open Kosh", onClick = onFinish, modifier = Modifier.fillMaxWidth())
+        PrimaryButton("Open Artha", onClick = onFinish, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(16.dp))
     }
 }

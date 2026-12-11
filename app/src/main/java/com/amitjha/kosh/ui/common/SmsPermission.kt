@@ -37,7 +37,7 @@ fun rememberSmsPermissionRequest(onGranted: () -> Unit): () -> Unit {
             onDismissRequest = { showHelp = false },
             title = { Text("Allow SMS access") },
             text = {
-                Text("Kosh needs SMS permission to read bank messages on this phone. " +
+                Text("Artha needs SMS permission to read bank messages on this phone. " +
                     "Open app settings, then Permissions › SMS › Allow. " +
                     "If SMS is unavailable or disabled, Android or your app installer may be restricting access. " +
                     "You can still add transactions manually.")
