@@ -134,6 +134,7 @@ class SmsImporter(
     private val settings: SettingsStore,
 ) {
     private val lock = Mutex()
+    private val mandateRepo = com.amitjha.kosh.repo.MandateRepository(db)
 
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
@@ -153,6 +154,30 @@ class SmsImporter(
         if (read.second == null && read.first.isNotEmpty()) settings.setSmsLastScan(started)
         settings.setSmsProblem(result.problem, started)
         return result
+    }
+
+    /**
+     * Scans historical SMS in the inbox for AutoPay and mandate messages (separate from transactions).
+     * Safe to run repeatedly: fingerprints prevent duplicates and newer statuses are preserved.
+     */
+    suspend fun scanMandatesFromInbox(): Int = lock.withLock {
+        withContext(Dispatchers.IO) {
+            if (!hasPermission()) return@withContext 0
+            val (messages, _) = readAll(0L)
+            val linked = db.family().all().mapNotNull { it.phone }.toSet()
+            val candidates = messages.mapNotNull { msg ->
+                val phone = FamilyForward.phoneKey(msg.sender)
+                when {
+                    phone != null && phone in linked && FamilyForward.linkCode(msg.body) == null -> {
+                        val inner = FamilyForward.inner(msg)
+                        inner.takeIf { MandateParser.isMandateCandidate(it.sender, it.body) }
+                    }
+                    phone == null && MandateParser.isMandateCandidate(msg.sender, msg.body) -> msg
+                    else -> null
+                }
+            }
+            if (candidates.isEmpty()) 0 else db.withTransaction { mandateRepo.ingestMessages(candidates) }
+        }
     }
 
     /** "Scan inbox now": always re-reads the last [FIRST_SCAN_DAYS] days; fingerprints prevent duplicates. */
@@ -212,6 +237,7 @@ class SmsImporter(
 
     private suspend fun importBatch(batch: List<SmsMessage>, rules: Map<String, String>, family: Family): ImportResult {
         var result = ImportResult()
+        val mandateBatch = ArrayList<SmsMessage>()
         for (msg in batch) {
             // One message that can't be stored must not hold up the ones after it (or the scan cursor).
             result += try {
@@ -221,16 +247,22 @@ class SmsImporter(
                     phone != null && FamilyForward.linkCode(msg.body) != null -> link(msg, phone, family)
                     // Forwarded by a linked family member: their bank SMS, for their accounts only.
                     member != null -> FamilyForward.inner(msg).let { inner ->
+                        if (MandateParser.isMandateCandidate(inner.sender, inner.body)) mandateBatch += inner
                         if (isMemberAlert(inner)) importOne(inner, rules, member, family).copy(financial = 1) else ImportResult()
                     }
-                    isFinancialMessage(msg.sender, msg.body) -> importOne(msg, rules, null, family).copy(financial = 1)
-                    else -> ImportResult()
+                    else -> {
+                        if (MandateParser.isMandateCandidate(msg.sender, msg.body)) mandateBatch += msg
+                        if (isFinancialMessage(msg.sender, msg.body)) importOne(msg, rules, null, family).copy(financial = 1) else ImportResult()
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
                 ImportResult(financial = 1, failed = 1, failures = listOf("${e.javaClass.simpleName} · ${ImportResult.mask(msg.sender, msg.body)}"))
             }
+        }
+        if (mandateBatch.isNotEmpty()) {
+            runCatching { mandateRepo.ingestMessages(mandateBatch) }
         }
         return result
     }
@@ -355,8 +387,12 @@ class SmsImporter(
             val member = memberId?.let { id -> family.all.firstOrNull { it.id == id } }
             val rules = db.merchantRules().all().associate { it.merchant to it.categoryKey }
             val inner = FamilyForward.inner(SmsMessage(FamilyForward.SENDER, text.trim(), now))
-            if (!isMemberAlert(inner)) return@withContext ImportResult(ignored = 1)
-            val result = db.withTransaction { importOne(inner, rules, member, family) }.copy(financial = 1)
+            val isMandate = MandateParser.isMandateCandidate(inner.sender, inner.body)
+            if (!isMemberAlert(inner) && !isMandate) return@withContext ImportResult(ignored = 1)
+            val result = db.withTransaction {
+                if (isMandate) runCatching { mandateRepo.ingestMessages(listOf(inner)) }
+                if (isMemberAlert(inner)) importOne(inner, rules, member, family).copy(financial = 1) else ImportResult(financial = 1, ignored = 1)
+            }
             runCatching { com.amitjha.kosh.repo.AutoCategoriser.run(db) }
             runCatching { com.amitjha.kosh.repo.TransferPairer.run(db, now - com.amitjha.kosh.domain.TransferPairing.WINDOW_MILLIS - DAY_MILLIS) }
             result

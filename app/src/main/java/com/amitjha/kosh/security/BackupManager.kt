@@ -8,6 +8,7 @@ import com.amitjha.kosh.data.AttachmentEntity
 import com.amitjha.kosh.data.AttachmentStore
 import com.amitjha.kosh.data.DebtEntity
 import com.amitjha.kosh.data.LoanEntity
+import com.amitjha.kosh.data.MandateEntity
 import com.amitjha.kosh.data.RecurringRuleEntity
 import com.amitjha.kosh.data.SplitEntity
 import com.amitjha.kosh.data.BudgetEntity
@@ -75,7 +76,7 @@ class BackupManager(private val context: Context, private val db: KoshDatabase, 
         withContext(NonCancellable) {
             db.withTransaction {
                 val r = db.restore()
-                r.clearAttachments(); r.clearSplits(); r.clearRecurring(); r.clearDebts(); r.clearLoans(); r.clearFamilyMembers()
+                r.clearAttachments(); r.clearSplits(); r.clearRecurring(); r.clearDebts(); r.clearLoans(); r.clearFamilyMembers(); r.clearMandates()
                 r.clearTransactions(); r.clearBills(); r.clearSnapshots()
                 r.clearAccounts(); r.clearInvestments(); r.clearCategories(); r.clearBudgets()
                 r.clearGoals(); r.clearRules(); r.clearNetWorth(); r.clearTombstones()
@@ -96,6 +97,7 @@ class BackupManager(private val context: Context, private val db: KoshDatabase, 
                 r.insertRecurring(data.recurring)
                 r.insertLoans(data.loans)
                 r.insertAttachments(data.attachments)
+                r.insertMandates(data.mandates)
             }
             // Files follow the committed rows: the old ones go, the backup's are written back encrypted.
             files.deleteAll()
@@ -128,6 +130,7 @@ class BackupManager(private val context: Context, private val db: KoshDatabase, 
             loans = r.loans(),
             attachments = r.attachments(),
             familyMembers = r.familyMembers(),
+            mandates = r.mandates(),
         ).let { d -> d.copy(attachmentFiles = d.attachments.mapNotNull { a -> runCatching { a.fileName to files.read(a.fileName) }.getOrNull() }.toMap()) }
     }
 
@@ -152,6 +155,7 @@ data class BackupData(
     val loans: List<LoanEntity> = emptyList(),
     val attachments: List<AttachmentEntity> = emptyList(),
     val familyMembers: List<FamilyMemberEntity> = emptyList(),
+    val mandates: List<MandateEntity> = emptyList(),
     /** Decrypted receipt files by [AttachmentEntity.fileName]. */
     val attachmentFiles: Map<String, ByteArray> = emptyMap(),
 )
@@ -161,10 +165,10 @@ object BackupJson {
     /**
      * 1: original format. 2: adds goal loans, per-account savings interest settings, deleted-import fingerprints
      * and the data-repair version. 3: adds tags, split parts, budget rollover, money lent and borrowed, recurring
-     * rules, loans and receipts (with their files). 4: adds family members and which of them owns an account. Older
-     * files still restore; missing fields take the migrations' defaults.
+     * rules, loans and receipts (with their files). 4: adds family members and which of them owns an account.
+     * 5: adds AutoPay & mandate records. Older files still restore; missing fields take the migrations' defaults.
      */
-    const val FORMAT_VERSION = 4
+    const val FORMAT_VERSION = 5
 
     fun meta(json: String): BackupMeta {
         val o = JSONObject(json)
@@ -258,6 +262,15 @@ object BackupJson {
             JSONObject().put("id", x.id).put("transactionId", x.transactionId).put("fileName", x.fileName)
                 .put("mimeType", x.mimeType).put("sizeBytes", x.sizeBytes).putOpt("label", x.label)
                 .putOpt("warrantyUntil", x.warrantyUntil).put("createdAt", x.createdAt)
+        })
+        .put("mandates", arr(d.mandates) { x ->
+            JSONObject().put("id", x.id).putOpt("merchant", x.merchant).putOpt("merchantKey", x.merchantKey)
+                .put("medium", x.medium).put("bank", x.bank).putOpt("accountLast4", x.accountLast4)
+                .putOpt("upiId", x.upiId).putOpt("mandateId", x.mandateId).putOpt("amount", x.amount)
+                .put("isMaxLimit", x.isMaxLimit).putOpt("registrationDateMillis", x.registrationDateMillis)
+                .put("frequency", x.frequency).putOpt("nextPaymentDateEpochDay", x.nextPaymentDateEpochDay)
+                .put("status", x.status).put("statusUpdatedAt", x.statusUpdatedAt).put("lastSmsAt", x.lastSmsAt)
+                .put("seenFingerprints", x.seenFingerprints).put("createdAt", x.createdAt)
         })
         .put("attachmentFiles", JSONObject().apply {
             d.attachmentFiles.forEach { (name, bytes) -> put(name, java.util.Base64.getEncoder().encodeToString(bytes)) }
@@ -376,6 +389,20 @@ object BackupJson {
                     id = x.getLong("id"), transactionId = x.getLong("transactionId"), fileName = x.getString("fileName"),
                     mimeType = x.getString("mimeType"), sizeBytes = x.optLong("sizeBytes"), label = x.str("label"),
                     warrantyUntil = x.long("warrantyUntil"), createdAt = x.optLong("createdAt"),
+                )
+            },
+            mandates = list(o, "mandates") { x ->
+                MandateEntity(
+                    id = x.getLong("id"), merchant = x.str("merchant"), merchantKey = x.str("merchantKey"),
+                    medium = x.optString("medium", "UNKNOWN"), bank = x.optString("bank", "OTHER"),
+                    accountLast4 = x.str("accountLast4"), upiId = x.str("upiId"), mandateId = x.str("mandateId"),
+                    amount = x.long("amount"), isMaxLimit = x.optBoolean("isMaxLimit"),
+                    registrationDateMillis = x.long("registrationDateMillis"),
+                    frequency = x.optString("frequency", "UNKNOWN"),
+                    nextPaymentDateEpochDay = x.long("nextPaymentDateEpochDay"),
+                    status = x.optString("status", "UNKNOWN"), statusUpdatedAt = x.optLong("statusUpdatedAt"),
+                    lastSmsAt = x.optLong("lastSmsAt"), seenFingerprints = x.optString("seenFingerprints", ""),
+                    createdAt = x.optLong("createdAt"),
                 )
             },
             attachmentFiles = o.optJSONObject("attachmentFiles")?.let { f ->

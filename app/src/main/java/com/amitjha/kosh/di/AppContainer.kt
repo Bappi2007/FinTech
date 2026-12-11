@@ -57,6 +57,7 @@ class AppContainer(context: Context, sandbox: com.amitjha.kosh.security.DecoySan
     val attachmentStore = com.amitjha.kosh.data.AttachmentStore(app)
     val backup = BackupManager(app, db, attachmentStore)
     val recurring = com.amitjha.kosh.repo.RecurringRepository(db, featurePrefs)
+    val mandates = com.amitjha.kosh.repo.MandateRepository(db)
     val debts = com.amitjha.kosh.repo.DebtRepository(db)
     val attachments = com.amitjha.kosh.repo.AttachmentRepository(db, attachmentStore)
     val statementImporter = com.amitjha.kosh.repo.StatementImporter(db)

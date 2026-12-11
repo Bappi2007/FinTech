@@ -43,6 +43,7 @@ object Routes {
     const val HOUSEHOLD = "household"
     const val RECURRING = "recurring"
     const val RECURRING_EDIT = "recurring/edit?id={id}&series={series}"
+    const val AUTOPAY = "autopay"
     const val LOANS = "loans"
     const val LOAN_DETAIL = "loan/{id}"
     const val LOAN_EDIT = "loan/edit?id={id}"

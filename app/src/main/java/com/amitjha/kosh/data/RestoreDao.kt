@@ -29,6 +29,7 @@ interface RestoreDao {
     @Query("DELETE FROM debts") suspend fun clearDebts()
     @Query("DELETE FROM loans") suspend fun clearLoans()
     @Query("DELETE FROM family_members") suspend fun clearFamilyMembers()
+    @Query("DELETE FROM mandates") suspend fun clearMandates()
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAccounts(items: List<AccountEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertCategories(items: List<CategoryEntity>)
@@ -47,6 +48,7 @@ interface RestoreDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertLoans(items: List<LoanEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAttachments(items: List<AttachmentEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertFamilyMembers(items: List<FamilyMemberEntity>)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertMandates(items: List<MandateEntity>)
 
     @Query("SELECT * FROM accounts") suspend fun accounts(): List<AccountEntity>
     @Query("SELECT * FROM categories") suspend fun categories(): List<CategoryEntity>
@@ -65,4 +67,5 @@ interface RestoreDao {
     @Query("SELECT * FROM loans") suspend fun loans(): List<LoanEntity>
     @Query("SELECT * FROM attachments") suspend fun attachments(): List<AttachmentEntity>
     @Query("SELECT * FROM family_members") suspend fun familyMembers(): List<FamilyMemberEntity>
+    @Query("SELECT * FROM mandates") suspend fun mandates(): List<MandateEntity>
 }

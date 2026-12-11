@@ -41,6 +41,7 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.Assessment
 import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Handshake
 import androidx.compose.material.icons.outlined.RealEstateAgent
 import androidx.compose.material.icons.outlined.VerifiedUser
@@ -270,6 +271,9 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                     Section("Money tools") {
                         ActionRow("Recurring & subscriptions", "Upcoming payments, AutoPay mandates, price changes", Icons.Outlined.Autorenew) {
                             nav.navigate(Routes.RECURRING)
+                        }
+                        ActionRow("AutoPay & mandates", "UPI AutoPay, card mandates and status from SMS", Icons.Outlined.EventRepeat) {
+                            nav.navigate(Routes.AUTOPAY)
                         }
                         ActionRow("Loans & EMIs", "What's left, prepayment savings, tax split", Icons.Outlined.RealEstateAgent) { nav.navigate(Routes.LOANS) }
                         ActionRow("Lent & borrowed", "Money between you and friends or family", Icons.Outlined.Handshake) { nav.navigate(Routes.DEBTS) }

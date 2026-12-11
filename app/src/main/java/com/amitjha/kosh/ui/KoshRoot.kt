@@ -488,6 +488,7 @@ private fun KoshNavHost(nav: NavHostController) {
         composable(Routes.TAX) { com.amitjha.kosh.ui.tax.TaxScreen(nav) }
         composable(Routes.HOUSEHOLD) { com.amitjha.kosh.ui.household.HouseholdScreen(nav) }
         composable(Routes.RECURRING) { com.amitjha.kosh.ui.features.RecurringScreen(nav) }
+        composable(Routes.AUTOPAY) { com.amitjha.kosh.ui.features.AutoPayScreen(nav) }
         composable(
             Routes.RECURRING_EDIT,
             arguments = listOf(

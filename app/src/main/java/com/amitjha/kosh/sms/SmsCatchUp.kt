@@ -45,6 +45,12 @@ object SmsCatchUp {
         }
         // importInbox records its own outcome; a timeout or a crash outside it is recorded here.
         if (result.scanned == 0 && result.problem != null) container.settings.setSmsProblem(result.problem)
+        if (!container.featurePrefs.current().mandatesScanned && container.smsImporter.hasPermission()) {
+            runCatching {
+                container.smsImporter.scanMandatesFromInbox()
+                container.featurePrefs.setMandatesScanned(true)
+            }
+        }
         if (alert) postAlerts(container, settings, result.insertedTransactions)
         postLinked(container, result.linkedMembers)
         return result

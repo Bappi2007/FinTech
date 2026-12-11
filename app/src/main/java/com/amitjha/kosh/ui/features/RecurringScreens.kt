@@ -132,6 +132,9 @@ fun RecurringScreen(nav: NavController) {
                             color = KoshTheme.colors.subtleText,
                         )
                     }
+                    TextButton(onClick = { nav.navigate(Routes.AUTOPAY) }) {
+                        Text("View AutoPay & mandates ›")
+                    }
                 }
             }
             item { SectionHeader("Next 30 days") }

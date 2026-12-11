@@ -6,6 +6,7 @@ import com.amitjha.kosh.data.BudgetEntity
 import com.amitjha.kosh.data.DebtEntity
 import com.amitjha.kosh.data.FamilyMemberEntity
 import com.amitjha.kosh.data.LoanEntity
+import com.amitjha.kosh.data.MandateEntity
 import com.amitjha.kosh.data.RecurringRuleEntity
 import com.amitjha.kosh.data.SplitEntity
 import com.amitjha.kosh.data.TransactionEntity
@@ -119,6 +120,40 @@ class BackupFormatTest {
         val old = BackupJson.decode(o.toString())
         assertEquals(emptyList<FamilyMemberEntity>(), old.familyMembers)
         assertNull(old.accounts.single().memberId)
+    }
+
+    @Test
+    fun formatFiveRoundTripsMandates() {
+        val v5 = v3.copy(
+            mandates = listOf(
+                MandateEntity(
+                    id = 1,
+                    merchant = "Netflix",
+                    merchantKey = "netflix",
+                    medium = "UPI",
+                    bank = "HDFC",
+                    accountLast4 = "1234",
+                    upiId = "netflix@hdfcbank",
+                    mandateId = "HDFC123456",
+                    amount = 649_00L,
+                    isMaxLimit = true,
+                    registrationDateMillis = 1_000L,
+                    frequency = "MONTHLY",
+                    nextPaymentDateEpochDay = 20_739L,
+                    status = "ACTIVE",
+                    statusUpdatedAt = 2_000L,
+                    lastSmsAt = 2_000L,
+                    seenFingerprints = "fp1|fp2",
+                    createdAt = 1_000L,
+                ),
+            ),
+        )
+        val back = BackupJson.decode(BackupJson.encode(v5))
+        assertEquals(v5.mandates, back.mandates)
+        // A format-4 file has no mandates key and restores with empty mandates.
+        val o = JSONObject(BackupJson.encode(v3)).put("format", 4)
+        o.remove("mandates")
+        assertEquals(emptyList<MandateEntity>(), BackupJson.decode(o.toString()).mandates)
     }
 
     @Test

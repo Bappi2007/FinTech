@@ -37,3 +37,42 @@ enum class AccountType { BANK, CREDIT_CARD, CASH, WALLET }
 enum class TxnSource { MANUAL, SMS, EMAIL, AUTO }
 
 enum class InvestmentType { FD, EPF, NPS }
+
+enum class MandateMedium(val displayName: String) {
+    UPI("UPI"),
+    CARD("Card"),
+    UNKNOWN("Unknown");
+
+    companion object {
+        fun fromName(name: String?): MandateMedium = entries.firstOrNull { it.name == name } ?: UNKNOWN
+    }
+}
+
+enum class MandateFrequency(val displayName: String) {
+    DAILY("Daily"),
+    WEEKLY("Weekly"),
+    BIWEEKLY("Biweekly"),
+    MONTHLY("Monthly"),
+    QUARTERLY("Quarterly"),
+    HALF_YEARLY("Half-yearly"),
+    YEARLY("Yearly"),
+    AS_PRESENTED("As presented"),
+    ONE_TIME("One-time"),
+    UNKNOWN("Unknown");
+
+    companion object {
+        fun fromName(name: String?): MandateFrequency = entries.firstOrNull { it.name == name } ?: UNKNOWN
+    }
+}
+
+enum class MandateStatus(val displayName: String) {
+    ACTIVE("Active"),
+    PAUSED("Paused"),
+    CANCELLED("Cancelled"),
+    EXPIRED("Expired"),
+    UNKNOWN("Unknown");
+
+    companion object {
+        fun fromName(name: String?): MandateStatus = entries.firstOrNull { it.name == name } ?: UNKNOWN
+    }
+}

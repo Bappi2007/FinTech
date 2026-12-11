@@ -430,3 +430,30 @@ interface NetWorthDao {
     @Query("DELETE FROM net_worth_history")
     suspend fun deleteAll()
 }
+
+@Dao
+interface MandateDao {
+    @Query("SELECT * FROM mandates ORDER BY CASE status WHEN 'ACTIVE' THEN 0 WHEN 'PAUSED' THEN 1 WHEN 'UNKNOWN' THEN 2 WHEN 'EXPIRED' THEN 3 ELSE 4 END, COALESCE(nextPaymentDateEpochDay, 9999999), lastSmsAt DESC")
+    fun observeAll(): Flow<List<MandateEntity>>
+
+    @Query("SELECT * FROM mandates")
+    suspend fun all(): List<MandateEntity>
+
+    @Query("SELECT * FROM mandates WHERE id = :id")
+    suspend fun byId(id: Long): MandateEntity?
+
+    @Query("SELECT COUNT(*) FROM mandates")
+    suspend fun count(): Int
+
+    @Insert
+    suspend fun insert(mandate: MandateEntity): Long
+
+    @Update
+    suspend fun update(mandate: MandateEntity)
+
+    @Delete
+    suspend fun delete(mandate: MandateEntity)
+
+    @Query("DELETE FROM mandates")
+    suspend fun deleteAll()
+}

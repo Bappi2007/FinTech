@@ -319,3 +319,38 @@ data class AttachmentEntity(
     val warrantyUntil: Long? = null,
     val createdAt: Long = System.currentTimeMillis(),
 )
+
+/**
+ * A UPI AutoPay, card AutoPay, e-mandate, NACH or standing instruction detected from bank SMS.
+ * Kept separate from transactions so mandate setup and pre-debit notices never create expenses.
+ */
+@Entity(
+    tableName = "mandates",
+    indices = [Index("mandateId"), Index("status"), Index("bank")],
+)
+data class MandateEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val merchant: String? = null,
+    val merchantKey: String? = null,
+    /** `MandateMedium` name: UPI, CARD, or UNKNOWN. */
+    val medium: String = "UNKNOWN",
+    /** `Bank` name (e.g. HDFC, ICICI, OTHER). */
+    val bank: String = "OTHER",
+    val accountLast4: String? = null,
+    val upiId: String? = null,
+    val mandateId: String? = null,
+    val amount: Paise? = null,
+    val isMaxLimit: Boolean = false,
+    val registrationDateMillis: Long? = null,
+    /** `MandateFrequency` name: MONTHLY, WEEKLY, etc. or UNKNOWN. */
+    val frequency: String = "UNKNOWN",
+    /** Epoch day of the next scheduled debit when stated in an SMS. */
+    val nextPaymentDateEpochDay: Long? = null,
+    /** `MandateStatus` name: ACTIVE, PAUSED, CANCELLED, EXPIRED, or UNKNOWN. */
+    val status: String = "UNKNOWN",
+    val statusUpdatedAt: Long = 0L,
+    val lastSmsAt: Long = 0L,
+    /** Pipe-delimited fingerprints of SMS events already merged into this mandate. */
+    val seenFingerprints: String = "",
+    val createdAt: Long = System.currentTimeMillis(),
+)

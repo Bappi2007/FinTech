@@ -28,8 +28,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         LoanEntity::class,
         AttachmentEntity::class,
         FamilyMemberEntity::class,
+        MandateEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
 )
 abstract class KoshDatabase : RoomDatabase() {
@@ -52,6 +53,7 @@ abstract class KoshDatabase : RoomDatabase() {
     abstract fun loans(): LoanDao
     abstract fun attachments(): AttachmentDao
     abstract fun family(): FamilyDao
+    abstract fun mandates(): MandateDao
 
     companion object {
         /** v2 adds `transactions.suspicious`; existing rows keep their data and start unflagged. */
@@ -174,9 +176,26 @@ abstract class KoshDatabase : RoomDatabase() {
             }
         }
 
+        /** v11 adds the `mandates` table for AutoPay & mandate tracking without touching existing tables. */
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `mandates` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `merchant` TEXT, " +
+                        "`merchantKey` TEXT, `medium` TEXT NOT NULL, `bank` TEXT NOT NULL, `accountLast4` TEXT, `upiId` TEXT, " +
+                        "`mandateId` TEXT, `amount` INTEGER, `isMaxLimit` INTEGER NOT NULL, `registrationDateMillis` INTEGER, " +
+                        "`frequency` TEXT NOT NULL, `nextPaymentDateEpochDay` INTEGER, `status` TEXT NOT NULL, " +
+                        "`statusUpdatedAt` INTEGER NOT NULL, `lastSmsAt` INTEGER NOT NULL, `seenFingerprints` TEXT NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_mandates_mandateId` ON `mandates` (`mandateId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_mandates_status` ON `mandates` (`status`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_mandates_bank` ON `mandates` (`bank`)")
+            }
+        }
+
         val ALL_MIGRATIONS = arrayOf(
             MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
-            MIGRATION_9_10,
+            MIGRATION_9_10, MIGRATION_10_11,
         )
 
         /**

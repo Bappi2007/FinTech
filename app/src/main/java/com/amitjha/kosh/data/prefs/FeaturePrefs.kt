@@ -62,6 +62,8 @@ data class FeatureSettings(
     val homeOrder: List<String> = emptyList(),
     /** Home cards the user hid. */
     val homeHidden: Set<String> = emptySet(),
+    /** Whether historical SMS have been scanned once for AutoPay & mandates. */
+    val mandatesScanned: Boolean = false,
 )
 
 /** The real profile's preferences or, for the decoy profile, its own separate ones. */
@@ -88,6 +90,7 @@ class FeaturePrefs(context: Context, private val store: DataStore<Preferences> =
         val savingsTarget = longPreferencesKey("plan_savings_target")
         val homeOrder = stringPreferencesKey("home_order")
         val homeHidden = stringSetPreferencesKey("home_hidden")
+        val mandatesScanned = booleanPreferencesKey("mandates_scanned")
     }
 
     val settings: Flow<FeatureSettings> = store.data.catch { emit(emptyPreferences()) }.map { p ->
@@ -112,6 +115,7 @@ class FeaturePrefs(context: Context, private val store: DataStore<Preferences> =
             savingsTarget = p[Keys.savingsTarget],
             homeOrder = p[Keys.homeOrder]?.split(',')?.filter { it.isNotBlank() }.orEmpty(),
             homeHidden = p[Keys.homeHidden] ?: emptySet(),
+            mandatesScanned = p[Keys.mandatesScanned] ?: false,
         )
     }
         .distinctUntilChanged()
@@ -161,6 +165,8 @@ class FeaturePrefs(context: Context, private val store: DataStore<Preferences> =
         val current = it[Keys.hiddenRecurring] ?: emptySet()
         it[Keys.hiddenRecurring] = if (hidden) current + key else current - key
     }
+
+    suspend fun setMandatesScanned(done: Boolean) = edit { it[Keys.mandatesScanned] = done }
 
     /** Returns the ids from [ids] not yet notified, and records them as notified. */
     suspend fun claimWarrantyNotifications(ids: Collection<String>): Set<String> {

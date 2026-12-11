@@ -204,4 +204,28 @@ class MigrationSchemaTest {
             "ALTER TABLE accounts ADD COLUMN memberId INTEGER"
         assertEquals(expected, sql)
     }
+
+    @Test
+    fun version11AddsOnlyMandatesTable() {
+        assertEquals(setOf("mandates"), tables(schema(11)) - tables(schema(10)))
+        tables(schema(10)).forEach { table ->
+            assertEquals(table, columns(schema(10), table).keys, columns(schema(11), table).keys)
+            assertEquals(table, indexSql(schema(10), table), indexSql(schema(11), table))
+        }
+    }
+
+    @Test
+    fun migration10To11RunsExactlyWhatRoomExpects() {
+        val sql = mutableListOf<String>()
+        val db = java.lang.reflect.Proxy.newProxyInstance(
+            javaClass.classLoader, arrayOf(androidx.sqlite.db.SupportSQLiteDatabase::class.java),
+        ) { _, m, args -> if (m.name == "execSQL") sql += args[0] as String; null } as androidx.sqlite.db.SupportSQLiteDatabase
+        KoshDatabase.MIGRATION_10_11.migrate(db)
+        val entities = schema(11).getJSONArray("entities")
+        val mandates = (0 until entities.length()).map { entities.getJSONObject(it) }.first { it.getString("tableName") == "mandates" }
+        val expected = listOf(mandates.getString("createSql").replace("\${TABLE_NAME}", "mandates")) +
+            indexSql(schema(11), "mandates")
+        assertEquals(expected.toSet(), sql.toSet())
+        assertEquals(expected.size, sql.size)
+    }
 }
