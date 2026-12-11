@@ -479,7 +479,7 @@ private fun MoreBody(nav: NavController, sections: Set<String>, padding: Padding
                             style = MaterialTheme.typography.labelSmall,
                             color = KoshTheme.colors.subtleText,
                         )
-                        Text("Free & open source · GPL-3.0", style = MaterialTheme.typography.labelSmall, color = KoshTheme.colors.subtleText)
+                        Text("Free & open source", style = MaterialTheme.typography.labelSmall, color = KoshTheme.colors.subtleText)
                     }
                 }
             }
