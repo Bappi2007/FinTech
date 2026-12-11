@@ -39,8 +39,10 @@ jobs:
 
       - name: Compute versionCode
         id: version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
-          echo "code=$((34 + github.run_number))" >> "$GITHUB_OUTPUT"
+          echo "code=$((34 + RUN_NUMBER))" >> "$GITHUB_OUTPUT"
 
       - name: Build signed release APK
         if: ${{ steps.keystore.outputs.present == 'true' }}
