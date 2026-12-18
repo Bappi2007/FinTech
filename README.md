@@ -162,3 +162,5 @@ account numbers before sharing an SMS. Security issues: see [SECURITY.md](SECURI
 ## License
 
 This project is free software under the [GNU General Public License v3.0 or later](LICENSE).
+
+WILL BE LIVE SOON
